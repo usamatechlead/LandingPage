@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Usama | Senior Unity Developer & Technical Lead</title>
+    <meta name="description" content="Senior Unity Developer and Technical Lead with 8+ years of professional experience shipping games across mobile, PC, and WebGL platforms.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: rgba(20, 20, 35, 0.7);
+            --border-color: rgba(139, 92, 246, 0.15);
+            --text-primary: #e8e8f0;
+            --text-secondary: #9898b0;
+            --text-muted: #6b6b80;
+            --accent-1: #8b5cf6;
+            --accent-2: #06b6d4;
+            --accent-3: #a78bfa;
+            --gradient-1: linear-gradient(135deg, #8b5cf6, #06b6d4);
+            --gradient-2: linear-gradient(135deg, #a78bfa, #22d3ee);
+            --glow-purple: 0 0 30px rgba(139, 92, 246, 0.15);
+            --glow-cyan: 0 0 30px rgba(6, 182, 212, 0.1);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Particle Canvas */
+        #particles-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            backdrop-filter: blur(20px);
+            background: rgba(10, 10, 15, 0.8);
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.6rem 2rem;
+            background: rgba(10, 10, 15, 0.95);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-weight: 800;
+            font-size: 1.3rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-logo span {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            -webkit-text-fill-color: var(--text-muted);
+            margin-left: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 2rem 4rem;
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            border: 1px solid var(--border-color);
+            background: rgba(139, 92, 246, 0.08);
+            font-size: 0.8rem;
+            color: var(--accent-3);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-badge .dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+
+        .hero h1 .gradient-text {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-title-sub {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--accent-2);
+            margin-bottom: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-description {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            max-width: 520px;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 2rem;
+            background: var(--gradient-1);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 2rem;
+            background: transparent;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: var(--accent-1);
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInUp 0.8s ease 0.5s both;
+        }
+
+        .code-window {
+            width: 100%;
+            max-width: 480px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--glow-purple), 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .code-titlebar {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .code-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+        }
+
+        .code-dot.red { background: #ef4444; }
+        .code-dot.yellow { background: #eab308; }
+        .code-dot.green { background: #22c55e; }
+
+        .code-titlebar span {
+            margin-left: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .code-body {
+            padding: 1.25rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            line-height: 1.9;
+            color: var(--text-secondary);
+        }
+
+        .code-body .keyword { color: #c084fc; }
+        .code-body .type { color: #22d3ee; }
+        .code-body .string { color: #4ade80; }
+        .code-body .comment { color: #4b5563; }
+        .code-body .number { color: #fb923c; }
+        .code-body .method { color: #fbbf24; }
+
+        /* Stats Bar */
+        .stats-bar {
+            position: relative;
+            z-index: 1;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(18, 18, 26, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .stats-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.25rem;
+        }
+
+        /* Section Styles */
+        .section {
+            position: relative;
+            z-index: 1;
+            padding: 6rem 2rem;
+        }
+
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent-1);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .section-title .gradient-text {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.75rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .skill-card:hover {
+            border-color: rgba(139, 92, 246, 0.3);
+            transform: translateY(-4px);
+            box-shadow: var(--glow-purple);
+        }
+
+        .skill-card:hover::before { opacity: 1; }
+
+        .skill-card-icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: rgba(139, 92, 246, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .skill-tag {
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            background: rgba(139, 92, 246, 0.08);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2.5rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent-1), var(--accent-2), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.08);
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2.85rem;
+            top: 0.3rem;
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: var(--accent-1);
+            border: 3px solid var(--bg-primary);
+            box-shadow: 0 0 0 2px var(--accent-1);
+        }
+
+        .timeline-item.current .timeline-dot {
+            background: #22c55e;
+            box-shadow: 0 0 0 2px #22c55e, 0 0 15px rgba(34, 197, 94, 0.3);
+            animation: pulse-dot 2s infinite;
+        }
+
+        .timeline-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--accent-2);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-role {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-company {
+            font-size: 0.9rem;
+            color: var(--accent-3);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-bullets {
+            list-style: none;
+        }
+
+        .timeline-bullets li {
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.6rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .timeline-bullets li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-1);
+            font-size: 0.85rem;
+        }
+
+        /* Education & Awards */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .info-card:hover {
+            border-color: rgba(139, 92, 246, 0.3);
+            box-shadow: var(--glow-purple);
+        }
+
+        .info-card-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .info-card .highlight {
+            color: var(--accent-2);
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(6, 182, 212, 0.05));
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent-1);
+            transform: translateY(-2px);
+        }
+
+        .contact-icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: rgba(139, 92, 246, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-value {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero h1 { font-size: 2.5rem; }
+
+            .hero-description { max-width: 100%; }
+
+            .hero-actions { justify-content: center; flex-wrap: wrap; }
+
+            .hero-visual { order: -1; }
+
+            .code-window { max-width: 100%; }
+
+            .stats-inner { grid-template-columns: repeat(2, 1fr); }
+
+            .nav-links { display: none; }
+
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0; right: 0;
+                background: rgba(10, 10, 15, 0.98);
+                padding: 1.5rem 2rem;
+                border-bottom: 1px solid var(--border-color);
+                gap: 1rem;
+            }
+
+            .mobile-toggle { display: block; }
+
+            .skills-grid { grid-template-columns: 1fr; }
+
+            .timeline { padding-left: 1.5rem; }
+
+            .timeline-dot { left: -1.85rem; }
+
+            .info-cards { grid-template-columns: 1fr; }
+
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-1); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-3); }
+
+        /* Typing animation */
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: var(--accent-1);
+            margin-left: 2px;
+            animation: blink 1s infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <div class="nav-logo">MU<span>// developer</span></div>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">☰</button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="about">
+    <div class="hero-inner">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Available for opportunities
+            </div>
+            <h1>Muhammad<br><span class="gradient-text">Usama</span></h1>
+            <div class="hero-title-sub">Senior Unity Developer & Technical Lead</div>
+            <p class="hero-description">
+                8+ years of professional experience shipping games across mobile, PC, and WebGL platforms. 
+                Expert in Unity 3D architecture, C# engineering, multiplayer systems, and leading teams of 20+ developers.
+            </p>
+            <div class="hero-actions">
+                <a href="#contact" class="btn-primary">📬 Get in Touch</a>
+                <a href="#experience" class="btn-secondary">📄 View Experience</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="code-window">
+                <div class="code-titlebar">
+                    <span class="code-dot red"></span>
+                    <span class="code-dot yellow"></span>
+                    <span class="code-dot green"></span>
+                    <span>GameDeveloper.cs</span>
+                </div>
+                <div class="code-body">
+                    <span class="keyword">public class</span> <span class="type">GameDeveloper</span> : <span class="type">MonoBehaviour</span><br>
+                    {<br>
+                    &nbsp;&nbsp;<span class="comment">// 8+ years of battle-tested code</span><br>
+                    &nbsp;&nbsp;<span class="keyword">public string</span> Name = <span class="string">"Muhammad Usama"</span>;<br>
+                    &nbsp;&nbsp;<span class="keyword">public int</span> YearsExp = <span class="number">8</span>;<br>
+                    &nbsp;&nbsp;<span class="keyword">public int</span> TeamSize = <span class="number">20</span>;<br>
+                    <br>
+                    &nbsp;&nbsp;<span class="keyword">public string</span>[] Platforms = {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"WebGL"</span>, <span class="string">"Android"</span>,<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"iOS"</span>, <span class="string">"PC"</span><br>
+                    &nbsp;&nbsp;};<br>
+                    <br>
+                    &nbsp;&nbsp;<span class="keyword">void</span> <span class="method">Start</span>() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="method">BuildAmazingGames</span>();<span class="typing-cursor"></span><br>
+                    &nbsp;&nbsp;}<br>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+    <div class="stats-inner">
+        <div class="stat-item fade-in">
+            <div class="stat-number" data-target="8">0</div>
+            <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item fade-in">
+            <div class="stat-number" data-target="20">0</div>
+            <div class="stat-label">Team Members Led</div>
+        </div>
+        <div class="stat-item fade-in">
+            <div class="stat-number" data-target="7">0</div>
+            <div class="stat-label">Companies</div>
+        </div>
+        <div class="stat-item fade-in">
+            <div class="stat-number" data-target="3">0</div>
+            <div class="stat-label">WebGL Portals</div>
+        </div>
+    </div>
+</div>
+
+<!-- Skills Section -->
+<section class="section" id="skills">
+    <div class="section-inner">
+        <div class="section-header fade-in">
+            <div class="section-label">// Technical Arsenal</div>
+            <h2 class="section-title">Skills & <span class="gradient-text">Expertise</span></h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card fade-in">
+                <div class="skill-card-icon">🎮</div>
+                <h3>Game Engines</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Unity 3D (Expert)</span>
+                    <span class="skill-tag">Unreal Engine</span>
+                </div>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-card-icon">💻</div>
+                <h3>Programming</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">C# (Expert)</span>
+                    <span class="skill-tag">C++</span>
+                    <span class="skill-tag">C</span>
+                </div>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-card-icon">🏗️</div>
+                <h3>Architecture & Patterns</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">MVC</span>
+                    <span class="skill-tag">MVVM</span>
+                    <span class="skill-tag">Singleton</span>
+                    <span class="skill-tag">Observer</span>
+                    <span class="skill-tag">State Machines</span>
+                    <span class="skill-tag">Scriptable Objects</span>
+                    <span class="skill-tag">DI</span>
+                </div>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-card-icon">🌐</div>
+                <h3>Multiplayer & Networking</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Mirror Networking</span>
+                    <span class="skill-tag">Photon</span>
+                    <span class="skill-tag">Client-Server</span>
+                </div>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-card-icon">🚀</div>
+                <h3>Platforms & Deployment</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">WebGL</span>
+                    <span class="skill-tag">CrazyGames</span>
+                    <span class="skill-tag">GamePix</span>
+                    <span class="skill-tag">GameDistribution</span>
+                    <span class="skill-tag">Android</span>
+                    <span class="skill-tag">iOS</span>
+                    <span class="skill-tag">PC</span>
+                </div>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-card-icon">🔮</div>
+                <h3>Emerging Tech</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">AR</span>
+                    <span class="skill-tag">VR</span>
+                    <span class="skill-tag">AI Integration</span>
+                    <span class="skill-tag">Metaverse</span>
+                </div>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-card-icon">💰</div>
+                <h3>Monetization & Analytics</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">AdMob</span>
+                    <span class="skill-tag">Unity Ads</span>
+                    <span class="skill-tag">IronSource</span>
+                    <span class="skill-tag">In-App Purchases</span>
+                    <span class="skill-tag">Firebase Analytics</span>
+                    <span class="skill-tag">Game Analytics</span>
+                </div>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-card-icon">🛠️</div>
+                <h3>Tools & Workflow</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Git</span>
+                    <span class="skill-tag">ClickUp</span>
+                    <span class="skill-tag">Jira</span>
+                    <span class="skill-tag">Hack n Plan</span>
+                    <span class="skill-tag">Visual Studio</span>
+                    <span class="skill-tag">Rider</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience Section -->
+<section class="section" id="experience" style="background: rgba(18,18,26,0.3);">
+    <div class="section-inner">
+        <div class="section-header fade-in">
+            <div class="section-label">// Career Journey</div>
+            <h2 class="section-title">Work <span class="gradient-text">Experience</span></h2>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item current fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Feb 2025 – Present</div>
+                <div class="timeline-role">Technical Lead Developer</div>
+                <div class="timeline-company">MinorBugs</div>
+                <ul class="timeline-bullets">
+                    <li>Lead a team of 20+ developers across multiple game projects, providing technical direction, code reviews, and architectural guidance.</li>
+                    <li>Architect and implement scalable frameworks, integrating specialized SDKs and deploying optimized titles to major WebGL portals (CrazyGames, GamePix, GameDistribution).</li>
+                    <li>Established rigorous game optimization benchmarks for engineering and 2D/3D design teams, authoring detailed technical guideline documentation to standardize pipelines.</li>
+                    <li>Implemented and fully managed ClickUp as the primary project governance tool, significantly improving cross-functional task allocation and tracking.</li>
+                    <li>Partnered with HR to implement an employee performance system via paypeople.pk, defining clear KPIs/KRAs to foster accountability.</li>
+                    <li>Built and deployed a multiplayer integration framework, significantly reducing per-project networking setup time.</li>
+                    <li>Spearhead R&D initiatives in AI integration, AR, and VR technologies.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Mar 2024 – Feb 2025</div>
+                <div class="timeline-role">Project Manager</div>
+                <div class="timeline-company">Ingenious Concepts</div>
+                <ul class="timeline-bullets">
+                    <li>Contributed to core game development and system architecture while managing project delivery.</li>
+                    <li>Coordinated with developers, artists, and QA to diagnose and resolve technical issues during development sprints.</li>
+                    <li>Maintained hands-on involvement in Unity development throughout the project lifecycle.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Sep 2023 – Feb 2024</div>
+                <div class="timeline-role">Lead Game Developer (Consultant, Remote)</div>
+                <div class="timeline-company">International Client — Malaysia</div>
+                <ul class="timeline-bullets">
+                    <li>Acted as Senior Unity Developer on a Metaverse project, engineering core gameplay mechanics and interactive systems.</li>
+                    <li>Led a team of 4 developers, conducting code reviews and establishing coding standards.</li>
+                    <li>Delivered all milestones on schedule through disciplined sprint planning.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">May 2022 – May 2023</div>
+                <div class="timeline-role">Lead Game Developer</div>
+                <div class="timeline-company">Arhamsoft</div>
+                <ul class="timeline-bullets">
+                    <li>Led an engineering team of 8 to deliver multiple Unity game projects from concept through launch across mobile and PC.</li>
+                    <li>Designed core game systems including player controllers, UI frameworks, and level management pipelines.</li>
+                    <li>Conducted rigorous testing, profiling, and optimization for stable frame rates and minimal memory footprint.</li>
+                    <li>Authored comprehensive Game Design Documents (GDD).</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Mar 2021 – Oct 2021</div>
+                <div class="timeline-role">Lead Game Developer</div>
+                <div class="timeline-company">Mizo Studios</div>
+                <ul class="timeline-bullets">
+                    <li>Supervised a team of 20+ across engineering, art, and QA.</li>
+                    <li>Integrated Firebase and Game Analytics for data-driven gameplay improvements.</li>
+                    <li>Implemented Agile workflows using Hack n Plan.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Mar 2020 – Feb 2021</div>
+                <div class="timeline-role">Sr. Game Developer</div>
+                <div class="timeline-company">Glixen Technologies</div>
+                <ul class="timeline-bullets">
+                    <li>Directed a team of 10 to deliver multiple game projects under tight deadlines.</li>
+                    <li>Engineered complex gameplay systems and coordinated with artists for seamless asset integration.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Nov 2018 – Feb 2020</div>
+                <div class="timeline-role">Sr. Game Developer</div>
+                <div class="timeline-company">MegaSoftware Tech</div>
+                <ul class="timeline-bullets">
+                    <li>Delivered numerous client game projects end-to-end using Unity 3D.</li>
+                    <li>Built an innovative Virtual Dressing Room application in Unity.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Aug 2017 – Oct 2018</div>
+                <div class="timeline-role">Unity Game Developer</div>
+                <div class="timeline-company">Galassia Studios</div>
+                <ul class="timeline-bullets">
+                    <li>Developed interactive mobile games with a focus on performant gameplay.</li>
+                    <li>Engineered custom ad mediation packages and monetization SDKs.</li>
+                    <li>Ported games for cross-platform compatibility (Android & iOS).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Education & Awards -->
+<section class="section" id="education">
+    <div class="section-inner">
+        <div class="section-header fade-in">
+            <div class="section-label">// Credentials</div>
+            <h2 class="section-title">Education & <span class="gradient-text">Awards</span></h2>
+        </div>
+        <div class="info-cards">
+            <div class="info-card fade-in">
+                <div class="info-card-icon">🎓</div>
+                <h3>Bachelor of Computer Sciences</h3>
+                <p>Qarshi University, Lahore, Pakistan</p>
+                <p><span class="highlight">2011 – 2015</span></p>
+                <p style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted);">
+                    Majors: Computer Architecture, Artificial Intelligence, System Programming
+                </p>
+            </div>
+            <div class="info-card fade-in">
+                <div class="info-card-icon">🏆</div>
+                <h3>Employee of the Year</h3>
+                <p>MegaSoftware Tech</p>
+                <p><span class="highlight">2019</span></p>
+            </div>
+            <div class="info-card fade-in">
+                <div class="info-card-icon">⭐</div>
+                <h3>Rising Star</h3>
+                <p>Galassia Studios</p>
+                <p><span class="highlight">2018</span></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section contact-section" id="contact">
+    <div class="section-inner">
+        <div class="section-header fade-in">
+            <div class="section-label">// Let's Connect</div>
+            <h2 class="section-title">Get in <span class="gradient-text">Touch</span></h2>
+        </div>
+        <div class="contact-grid">
+            <a href="mailto:usama.techlead@gmail.com" class="contact-item fade-in">
+                <div class="contact-icon">📧</div>
+                <div>
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value">usama.techlead@gmail.com</div>
+                </div>
+            </a>
+            <a href="tel:+923244146267" class="contact-item fade-in">
+                <div class="contact-icon">📱</div>
+                <div>
+                    <div class="contact-label">Phone</div>
+                    <div class="contact-value">+92-324-4146267</div>
+                </div>
+            </a>
+            <a href="https://www.linkedin.com/in/muhammad-usama-altaf-b28745b6" target="_blank" class="contact-item fade-in">
+                <div class="contact-icon">💼</div>
+                <div>
+                    <div class="contact-label">LinkedIn</div>
+                    <div class="contact-value">Muhammad Usama</div>
+                </div>
+            </a>
+            <a href="https://docs.google.com/document/d/1c5iWzGud0JL_L5rK0AVDyOUh39fN39am4c5HylikqsE/edit" target="_blank" class="contact-item fade-in">
+                <div class="contact-icon">🎨</div>
+                <div>
+                    <div class="contact-label">Portfolio</div>
+                    <div class="contact-value">View Online Portfolio</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>© 2025 Muhammad Usama. Crafted with precision and passion.</p>
+</footer>
+
+<script>
+    // Particle System
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    class Particle {
+        constructor() {
+            this.reset();
+        }
+        reset() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2 + 0.5;
+            this.speedY = -(Math.random() * 0.3 + 0.1);
+            this.speedX = (Math.random() - 0.5) * 0.2;
+            this.opacity = Math.random() * 0.5 + 0.1;
+            this.color = Math.random() > 0.5 ? '139, 92, 246' : '6, 182, 212';
+        }
+        update() {
+            this.y += this.speedY;
+            this.x += this.speedX;
+            if (this.y < -10) this.reset();
+            if (this.y > canvas.height + 10) { this.y = -10; }
+        }
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+            ctx.fill();
+        }
+    }
+
+    for (let i = 0; i < 80; i++) {
+        particles.push(new Particle());
+    }
+
+    function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+            p.update();
+            p.draw();
+        });
+        requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // Navbar scroll
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu
+    document.getElementById('mobile-toggle').addEventListener('click', () => {
+        document.getElementById('nav-links').classList.toggle('open');
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Counter animation
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                const target = parseInt(el.getAttribute('data-target'));
+                let current = 0;
+                const step = Math.ceil(target / 40);
+                const interval = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(interval);
+                    }
+                    el.textContent = current + '+';
+                }, 40);
+                counterObserver.unobserve(el);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.stat-number').forEach(el => counterObserver.observe(el));
+</script>
+
+</body>
+</html>
